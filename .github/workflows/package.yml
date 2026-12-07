@@ -1,0 +1,27 @@
+name: Package preservation helper
+
+on:
+  push:
+    branches:
+      - 'arena/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package script and documentation
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          Compress-Archive -Path capture-live-1c77.ps1, README.md -DestinationPath dist/live-1c77-preservation.zip -Force
+      - uses: actions/upload-artifact@v4
+        with:
+          name: live-1c77-preservation
+          path: dist/live-1c77-preservation.zip
+          if-no-files-found: error
+          retention-days: 30
