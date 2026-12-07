@@ -1,6 +1,9 @@
 name: Package preservation helper
 
 on:
+  push:
+    branches:
+      - 'arena/**'
   workflow_dispatch:
 
 permissions:
